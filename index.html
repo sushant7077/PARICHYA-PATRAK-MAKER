@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parichay Patrak Maker - Digital & Standard | Made by Sushant Joshi</title>
+<title>Parichay Patrak Maker - Made by Sushant Joshi</title>
 <!-- Created by Sushant Joshi | © 2026 All Rights Reserved | Digital & Standard -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 *{box-sizing:border-box;font-family:'Noto Sans Devanagari',Arial,sans-serif}
 body{margin:0;background:#f3ede3;padding:12px}
@@ -22,11 +21,8 @@ h3.sec{margin:16px 0 4px;color:#7a1f2b;border-left:4px solid #c9a227;padding-lef
 label{font-size:12.5px;font-weight:700;display:block;margin-top:9px;color:#333}
 input,select,textarea{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;margin-top:3px;font-size:14px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button{padding:13px 16px;border:0;border-radius:10px;font-weight:800;cursor:pointer;font-size:15px}
-.btn-pdf{background:#1a73e8;color:#fff;width:100%;margin-top:12px}
-.btn-img{background:#0f9d58;color:#fff;width:100%;margin-top:8px}
-.btn-wa{background:#25D366;color:#fff;width:100%;margin-top:8px}
-.btn2{background:#f1c453;color:#222;width:100%;margin-top:8px}
+button{padding:15px 16px;border:0;border-radius:12px;font-weight:800;cursor:pointer;font-size:16px}
+.btn-wa{background:#25D366;color:#fff;width:100%;margin-top:14px;box-shadow:0 4px 12px rgba(37,211,102,.4)}
 #preview{background:#fffdf5;border:3px solid #c9a227;border-radius:12px;overflow:hidden}
 .p-head{text-align:center;padding:12px 8px 6px;background:#fff8e6}
 .p-head h2{margin:4px 0;color:#7a1f2b;font-size:22px}
@@ -52,7 +48,7 @@ td:first-child{font-weight:700;color:#7a1f2b;width:42%}
 <div class="badge"><span>✦ DIGITAL</span><span>★ STANDARD</span><span style="background:#111">Made by Sushant Joshi © 2026</span></div>
 
 <div class="wrap">
-<div class="card" id="formCard">
+<div class="card">
 <label>Photo Upload Kara</label><input type="file" accept="image/*" onchange="loadPhoto(event)">
 <label>Vadhu / Var</label><select id="inType" onchange="render()"><option>वधू साठी</option><option>वर साठी</option></select>
 <h3 class="sec">१. वैयक्तिक माहिती</h3>
@@ -82,11 +78,8 @@ td:first-child{font-weight:700;color:#7a1f2b;width:42%}
 <label>मोबाइल</label><input id="f_phone" value="7038610846, 8459762193" oninput="render()">
 <label>पत्ता</label><textarea id="f_address" rows="2" oninput="render()">रा. हरंगुळ, ता. गंगाखेड, जि. परभणी</textarea>
 
-<!-- DIRECT DOWNLOAD BUTTONS - NO PRINT -->
-<button class="btn-pdf" onclick="downloadPDF()">⬇️ PDF Download Kara (Direct)</button>
-<button class="btn-img" onclick="downloadImage()">🖼️ Photo (PNG) Download Kara</button>
-<button class="btn-wa" onclick="downloadImage()">📱 WhatsApp Sathi Photo Download Kara</button>
-<button class="btn2" onclick="copyText()">📋 Text Copy Kara</button>
+<!-- FAKT HECH EK BUTTON - NAV BADALALA -->
+<button class="btn-wa" onclick="downloadImage()">📱 WhatsApp Format Download</button>
 <p style="text-align:center;font-size:11px;color:#888;margin-top:10px">© 2026 Sushant Joshi | Parichay Patrak Maker - Digital & Standard</p>
 </div>
 
@@ -98,7 +91,7 @@ td:first-child{font-weight:700;color:#7a1f2b;width:42%}
 <div class="p-foot"><b>संपर्क</b><br><span id="pvContact"></span></div>
 <div class="p-credit">✦ <b>Parichay Patrak Maker - Digital & Standard</b> ✦<br>Created by <b>Sushant Joshi</b> | © 2026 All Rights Reserved</div>
 </div></div>
-<p style="text-align:center;font-size:12px;color:#777">Download dablyavar lagech file download honar - Print karaychi garaj nahi!</p>
+<p style="text-align:center;font-size:12px;color:#777">Button dabla ki Photo download honar - mag WhatsApp var share kara!</p>
 </div>
 </div>
 
@@ -115,34 +108,16 @@ function render(){
  document.getElementById('pvApeksha').innerText = val('f_apeksha');
  document.getElementById('pvContact').innerText = `मो: ${val('f_phone')}\n${val('f_address')}`;
 }
-function copyText(){ navigator.clipboard.writeText(document.getElementById('preview').innerText); alert('Copy Zala!'); }
-
-// DIRECT PDF DOWNLOAD - NO PRINT
-async function downloadPDF(){
- document.getElementById('loading').style.display='flex';
- let el=document.getElementById('preview');
- let canvas=await html2canvas(el,{scale:2,useCORS:true});
- let imgData=canvas.toDataURL('image/png');
- const { jsPDF } = window.jspdf;
- let pdf=new jsPDF('p','mm','a4');
- let w=210, h=(canvas.height*210)/canvas.width;
- pdf.addImage(imgData,'PNG',0,0,w,h);
- pdf.save(val('f_name')+'-Parichay-Patrak.pdf');
- document.getElementById('loading').style.display='none';
- alert('PDF Download Zala! ✅');
-}
-
-// DIRECT IMAGE DOWNLOAD - WHATSAPP SATHI BEST
 async function downloadImage(){
  document.getElementById('loading').style.display='flex';
  let el=document.getElementById('preview');
  let canvas=await html2canvas(el,{scale:2,useCORS:true});
  let a=document.createElement('a');
- a.download=val('f_name')+'-Parichay-Patrak.png';
+ a.download=val('f_name')+'-WhatsApp-Format.png';
  a.href=canvas.toDataURL('image/png');
  a.click();
  document.getElementById('loading').style.display='none';
- alert('Photo Download Zala! Aata WhatsApp var share kara ✅');
+ alert('WhatsApp Format Download Zala! ✅');
 }
 render();
 </script>
