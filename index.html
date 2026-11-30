@@ -3,127 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Digital Biodata Maker - Marathi</title>
+<title>Parichay Patrak Maker - Standard Format</title>
 <style>
 *{box-sizing:border-box;font-family:'Noto Sans Devanagari',Arial,sans-serif}
 body{margin:0;background:#f3ede3;padding:12px}
-h1{text-align:center;color:#7a1f2b;margin:6px 0 2px}
-p.sub{text-align:center;margin:0 0 12px;color:#666}
-.wrap{max-width:1000px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:750px){.wrap{grid-template-columns:1fr}}
+h1{text-align:center;color:#7a1f2b;margin:6px 0 2px;font-size:22px}
+p.sub{text-align:center;margin:0 0 12px;color:#666;font-size:13px}
+.wrap{max-width:1050px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
 .card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
-label{font-size:13px;font-weight:700;display:block;margin-top:10px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-top:4px;font-size:14px}
+h3.sec{margin:16px 0 4px;color:#7a1f2b;border-left:4px solid #c9a227;padding-left:8px;font-size:15px}
+label{font-size:12.5px;font-weight:700;display:block;margin-top:9px;color:#333}
+input,select,textarea{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;margin-top:3px;font-size:14px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 button{padding:12px 16px;border:0;border-radius:10px;font-weight:800;cursor:pointer}
 .btn-main{background:#7a1f2b;color:#fff;width:100%;margin-top:12px}
 .btn2{background:#f1c453;color:#222;width:100%;margin-top:8px}
+.btn3{background:#222;color:#fff;width:100%;margin-top:8px}
 /* PREVIEW */
 #preview{background:#fffdf5;border:3px solid #c9a227;border-radius:12px;overflow:hidden}
 .p-head{text-align:center;padding:12px 8px 6px;background:#fff8e6}
-.p-head .gan{font-size:28px}
-.p-head h2{margin:4px 0;color:#7a1f2b}
+.p-head h2{margin:4px 0;color:#7a1f2b;font-size:22px}
 .p-head h3{margin:0;background:#7a1f2b;color:#fff;display:inline-block;padding:6px 18px;border-radius:20px;font-size:16px}
 .p-body{display:grid;grid-template-columns:1fr 130px;gap:10px;padding:12px}
 .p-photo{width:130px;height:165px;object-fit:cover;border:3px solid #c9a227;border-radius:8px;background:#eee}
 table{width:100%;border-collapse:collapse;font-size:13px}
-td{padding:6px 5px;border-bottom:1px dashed #e6d9b8}
+td{padding:5px 5px;border-bottom:1px dashed #e6d9b8;vertical-align:top}
 td:first-child{font-weight:700;color:#7a1f2b;width:42%}
 .p-sec{padding:0 12px 12px}
 .p-sec h4{background:#7a1f2b;color:#fff;padding:7px 10px;border-radius:6px;margin:10px 0 6px;font-size:14px}
-.p-foot{background:#7a1f2b;color:#fff;text-align:center;padding:10px;font-size:13px}
-.theme-simple #preview{border-color:#ddd}
-.theme-simple .p-head h3,.theme-simple .p-sec h4,.theme-simple .p-foot{background:#222}
-.theme-digital #preview{background:#fff;border:2px solid #eee}
-.theme-digital .p-head h3,.theme-digital .p-sec h4,.theme-digital .p-foot{background:#1a73e8}
+.p-sec div{font-size:13.5px;line-height:1.6;white-space:pre-line}
+.p-foot{background:#7a1f2b;color:#fff;text-align:center;padding:10px;font-size:13px;white-space:pre-line}
+@media print{body{background:#fff} .wrap{grid-template-columns:1fr} #formCard{display:none} .card{box-shadow:none}}
 </style>
 </head>
 <body>
-<h1>💍 Digital Biodata Maker</h1>
-<p class="sub">Mahiti bhara - Preview bagha - Download kara</p>
+<h1>💍 Parichay Patrak Maker - Standard Format</h1>
+<p class="sub">॥ श्री गणेशाय नमः ॥ | Mahiti bhara - Preview bagha - Print kara</p>
 
 <div class="wrap">
-<div class="card">
-<label>Theme Nivda</label>
-<select id="theme" onchange="setTheme()">
-<option value="">Maroon + Gold (Standard)</option>
-<option value="theme-simple">Simple / Sadha</option>
-<option value="theme-digital">Digital / Blue</option>
-</select>
+<div class="card" id="formCard">
+<label>Theme</label>
+<select id="theme" onchange="setTheme()"><option value="">Maroon + Gold</option><option value="simple">Simple</option><option value="digital">Digital Blue</option></select>
+<label>Photo Upload Kara</label><input type="file" accept="image/*" onchange="loadPhoto(event)">
+<label>Vadhu / Var Nivda</label>
+<select id="inType" onchange="render()"><option>वधू साठी</option><option>वर साठी</option></select>
 
-<label>Photo Upload Kara</label>
-<input type="file" accept="image/*" onchange="loadPhoto(event)">
+<h3 class="sec">१. वैयक्तिक माहिती</h3>
+<label>संपूर्ण नाव</label><input id="f_name" value="मंजुषा बालासाहेब जोशी" oninput="render()">
+<div class="row"><div><label>जन्मतारीख</label><input id="f_dob" value="26 सप्टेंबर 1997, शुक्रवार" oninput="render()"></div><div><label>जन्मवेळ</label><input id="f_time" value="03:05 AM" oninput="render()"></div></div>
+<div class="row"><div><label>जन्मठिकाण</label><input id="f_place" value="हरंगुळ, ता. गंगाखेड, जि. परभणी" oninput="render()"></div><div><label>जन्मनाव</label><input id="f_janma" value="मंजुषा" oninput="render()"></div></div>
+<div class="row"><div><label>उंची</label><input id="f_height" value="5 फूट 4 इंच" oninput="render()"></div><div><label>वर्ण</label><input id="f_varn" value="गोरा" oninput="render()"></div></div>
+<div class="row"><div><label>रक्तगट</label><input id="f_blood" value="O+" oninput="render()"></div><div><label>धर्म / जात / पोटजात</label><input id="f_dharma" value="हिंदू / ब्राह्मण" oninput="render()"></div></div>
+<div class="row"><div><label>रास</label><input id="f_rashi" value="कर्क" oninput="render()"></div><div><label>नक्षत्र</label><input id="f_nakshatra" value="पुष्य" oninput="render()"></div></div>
+<div class="row"><div><label>नाडी</label><input id="f_nadi" value="मध्य" oninput="render()"></div><div><label>गण</label><input id="f_gan" value="देव" oninput="render()"></div></div>
+<div class="row"><div><label>गोत्र</label><input id="f_gotra" value="अंगीरस" oninput="render()"></div><div><label>तिथी</label><input id="f_tithi" value="दशमी, कृष्णपक्ष" oninput="render()"></div></div>
+<div class="row"><div><label>देवक</label><input id="f_devak" value="कळस" oninput="render()"></div><div><label>कुलदैवत</label><input id="f_kuldev" value="खंडोबा" oninput="render()"></div></div>
 
-<div class="row">
-<div><label>Muliche / Mulache Nav</label><input id="inName" value="मंजुषा बालासाहेब जोशी" oninput="render()"></div>
-<div><label>Janma Dinank</label><input id="inDob" value="26 सप्टेंबर 1997, शुक्रवार" oninput="render()"></div>
-</div>
-<div class="row">
-<div><label>Janma Vel</label><input id="inTime" value="03:05 AM" oninput="render()"></div>
-<div><label>Janma Thikan</label><input id="inPlace" value="हरंगुळ, ता. गंगाखेड, जि. परभणी" oninput="render()"></div>
-</div>
-<div class="row">
-<div><label>Raas</label><input id="inRashi" value="कर्क" oninput="render()"></div>
-<div><label>Gotra</label><input id="inGotra" value="अंगीरस" oninput="render()"></div>
-</div>
-<div class="row">
-<div><label>Gan</label><input id="inGan" value="देव" oninput="render()"></div>
-<div><label>Shikshan</label><input id="inEdu" value="B.COM" oninput="render()"></div>
-</div>
-<div class="row">
-<div><label>Unchi</label><input id="inHeight" value="5 फूट 4 इंच" oninput="render()"></div>
-<div><label>Tithi</label><input id="inTithi" value="दशमी, कृष्णपक्ष" oninput="render()"></div>
-</div>
-<label>Vadilanchi Mahiti</label>
-<textarea id="inFather" rows="2" oninput="render()">वडील: श्री. बालासाहेब केशवराव जोशी - भिक्षुकी व शेती&#10;आई: सौ. सुनिता बालासाहेब जोशी</textarea>
-<label>Kutumbachi Mahiti</label>
-<textarea id="inFamily" rows="3" oninput="render()">काका: श्री. सुभाष केशवराव जोशी&#10;भाऊ: दतात्रय बालासाहेब जोशी&#10;बहीण: सौ. दिपाली, सौ. ज्योती, सौ. अंजली&#10;मामा: श्री. सतीश विष्णुपंत कुलकर्णी (परळी)</textarea>
-<label>Sampark</label>
-<textarea id="inContact" rows="2" oninput="render()">रा. हरंगुळ, ता. गंगाखेड, जि. परभणी&#10;मो. 7038610846, 8459762193</textarea>
+<h3 class="sec">२. शिक्षण व नोकरी / व्यवसाय</h3>
+<label>शिक्षण</label><input id="f_edu" value="B.COM" oninput="render()">
+<div class="row"><div><label>नोकरी / व्यवसाय</label><input id="f_job" value="-" oninput="render()"></div><div><label>पद / हुद्दा</label><input id="f_post" value="-" oninput="render()"></div></div>
+<label>कंपनीचे नाव व ठिकाण</label><input id="f_company" value="-" oninput="render()">
+<label>वार्षिक उत्पन्न (ऐच्छिक)</label><input id="f_income" value="-" oninput="render()">
 
-<button class="btn-main" onclick="window.print()">🖨️ Print / PDF Download Kara</button>
+<h3 class="sec">३. कौटुंबिक माहिती</h3>
+<label>वडिलांचे नाव व व्यवसाय</label><input id="f_father" value="श्री. बालासाहेब केशवराव जोशी - भिक्षुकी व शेती" oninput="render()">
+<label>आईचे नाव व व्यवसाय</label><input id="f_mother" value="सौ. सुनिता बालासाहेब जोशी - गृहिणी" oninput="render()">
+<label>भावंडे (विवाहित / अविवाहित)</label><textarea id="f_sibling" rows="3" oninput="render()">भाऊ: दतात्रय बालासाहेब जोशी (अविवाहित)
+बहीण: सौ. दिपाली मनोज जोशी (अंबाजोगाई) - विवाहित
+बहीण: सौ. ज्योती आनंद मजगे (गंगाखेड) - विवाहित
+बहीण: सौ. अंजली विपुल कुलकर्णी (पुणे) - विवाहित</textarea>
+<label>काका / मामा</label><textarea id="f_kaka" rows="2" oninput="render()">काका: श्री. सुभाष केशवराव जोशी
+मामा: श्री. सतीश विष्णुपंत कुलकर्णी (परळी)</textarea>
+<label>नातेसंबंध (आडनावे)</label><input id="f_nate" value="जोशी, कुलकर्णी, मजगे" oninput="render()">
+<label>मूळ गाव / तालुका / जिल्हा</label><input id="f_mulgav" value="हरंगुळ, ता. गंगाखेड, जि. परभणी" oninput="render()">
+
+<h3 class="sec">४. अपेक्षा</h3>
+<label>जोडीदाराबाबत अपेक्षा (ऐच्छिक)</label><textarea id="f_apeksha" rows="2" oninput="render()">सुसंस्कृत, सुशिक्षित, नोकरी / व्यवसाय असलेला वर अपेक्षित. घरातील सर्वांना सांभाळून घेणारा.</textarea>
+
+<h3 class="sec">५. संपर्काची माहिती</h3>
+<label>संपर्क क्रमांक</label><input id="f_phone" value="7038610846, 8459762193" oninput="render()">
+<label>सध्याचा पत्ता</label><textarea id="f_address" rows="2" oninput="render()">रा. हरंगुळ, ता. गंगाखेड, जि. परभणी</textarea>
+
+<button class="btn-main" onclick="window.print()">🖨️ Print / PDF Download</button>
 <button class="btn2" onclick="copyText()">📋 Text Copy Kara</button>
+<button class="btn3" onclick="clearAll()">🧹 Sagla Clear Kara</button>
 </div>
 
 <div>
-<div class="card" id="previewWrap">
-<div id="preview">
-<div class="p-head"><div class="gan">🙏</div><div>!! श्री गजानन प्रसन्न !!</div><h2>परिचयपत्र</h2><h3 id="pvName">मंजुषा बालासाहेब जोशी</h3></div>
-<div class="p-body">
-<table id="pvTable"></table>
-<img id="pvPhoto" class="p-photo" src="https://via.placeholder.com/130x165?text=Photo">
-</div>
-<div class="p-sec"><h4>1. वैयक्तिक माहिती</h4><div id="pvPersonal"></div><h4>2. कौटुंबिक माहिती</h4><div id="pvFamily"></div></div>
+<div class="card" id="previewWrap"><div id="preview">
+<div class="p-head"><div style="font-size:26px">🙏</div><div>॥ श्री गणेशाय नमः ॥</div><h2>परिचयपत्र</h2><h3 id="pvName"></h3><div id="pvType" style="font-size:12px;margin-top:4px"></div></div>
+<div class="p-body"><table id="pvTable"></table><img id="pvPhoto" class="p-photo" src="https://via.placeholder.com/130x165?text=Photo"></div>
+<div class="p-sec"><h4>शिक्षण व नोकरी / व्यवसाय</h4><div id="pvEdu"></div><h4>कौटुंबिक माहिती</h4><div id="pvFamily"></div><h4>अपेक्षा</h4><div id="pvApeksha"></div></div>
 <div class="p-foot"><b>संपर्क</b><br><span id="pvContact"></span></div>
-</div>
-</div>
-<p style="text-align:center;font-size:12px;color:#777">Preview - Khali Print dabun PDF madhe save kara</p>
+</div></div>
+<p style="text-align:center;font-size:12px;color:#777">Preview Live Aahe - Davi kade badal kele ki ujvi kade lagech disnar</p>
 </div>
 </div>
 
 <script>
-let photoUrl = document.getElementById('pvPhoto').src;
-function loadPhoto(e){ photoUrl = URL.createObjectURL(e.target.files[0]); document.getElementById('pvPhoto').src = photoUrl; }
-function setTheme(){ document.getElementById('previewWrap').className = 'card ' + document.getElementById('theme').value; }
+function loadPhoto(e){ document.getElementById('pvPhoto').src = URL.createObjectURL(e.target.files[0]); }
+function setTheme(){ let v=document.getElementById('theme').value; let p=document.getElementById('preview'); p.style.borderColor = v=='simple' ? '#ddd' : v=='digital' ? '#1a73e8' : '#c9a227'; }
+function val(id){ return document.getElementById(id).value; }
 function render(){
- document.getElementById('pvName').innerText = document.getElementById('inName').value;
- let rows = [
-  ['जन्म दिनांक', document.getElementById('inDob').value],
-  ['जन्म वेळ', document.getElementById('inTime').value],
-  ['जन्म ठिकाण', document.getElementById('inPlace').value],
-  ['रास', document.getElementById('inRashi').value],
-  ['गोत्र', document.getElementById('inGotra').value],
-  ['गण', document.getElementById('inGan').value],
-  ['शिक्षण', document.getElementById('inEdu').value],
-  ['उंची', document.getElementById('inHeight').value],
-  ['तिथी', document.getElementById('inTithi').value],
+ document.getElementById('pvName').innerText = val('f_name');
+ document.getElementById('pvType').innerText = val('inType');
+ let rows=[
+  ['जन्मतारीख',val('f_dob')],['जन्मवेळ',val('f_time')],['जन्मठिकाण',val('f_place')],['जन्मनाव',val('f_janma')],['उंची',val('f_height')],['वर्ण',val('f_varn')],['रक्तगट',val('f_blood')],['धर्म / जात',val('f_dharma')],['रास',val('f_rashi')],['नक्षत्र',val('f_nakshatra')],['नाडी',val('f_nadi')],['गण',val('f_gan')],['गोत्र',val('f_gotra')],['तिथी',val('f_tithi')],['देवक',val('f_devak')],['कुलदैवत',val('f_kuldev')],
  ];
  document.getElementById('pvTable').innerHTML = rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
- document.getElementById('pvPersonal').innerHTML = document.getElementById('inFather').value.replace(/\n/g,'<br>');
- document.getElementById('pvFamily').innerHTML = document.getElementById('inFamily').value.replace(/\n/g,'<br>');
- document.getElementById('pvContact').innerHTML = document.getElementById('inContact').value.replace(/\n/g,'<br>');
+ document.getElementById('pvEdu').innerText = `शिक्षण: ${val('f_edu')}\nनोकरी / व्यवसाय: ${val('f_job')}\nपद: ${val('f_post')}\nकंपनी: ${val('f_company')}\nवार्षिक उत्पन्न: ${val('f_income')}`;
+ document.getElementById('pvFamily').innerText = `वडील: ${val('f_father')}\nआई: ${val('f_mother')}\n${val('f_sibling')}\n${val('f_kaka')}\nनातेसंबंध: ${val('f_nate')}\nमूळ गाव: ${val('f_mulgav')}`;
+ document.getElementById('pvApeksha').innerText = val('f_apeksha');
+ document.getElementById('pvContact').innerText = `मो: ${val('f_phone')}\n${val('f_address')}`;
 }
-function copyText(){ navigator.clipboard.writeText(document.getElementById('preview').innerText); alert('Copy zala!'); }
+function copyText(){ navigator.clipboard.writeText(document.getElementById('preview').innerText); alert('Copy Zala!'); }
+function clearAll(){ document.querySelectorAll('input,textarea').forEach(e=>e.value=''); render(); }
 render();
 </script>
 </body>
