@@ -4,28 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Parichay Patrak Maker - Digital & Standard | Made by Sushant Joshi</title>
-<!-- 
-
-  PARICHAY PATRAK MAKER - DIGITAL & STANDARD
-  Created & Owned by: Sushant Joshi
-  GitHub: sushant7077
-  Copyright © 2026 Sushant Joshi - All Rights Reserved
-  Patent / Credit: He Maker Sushant Joshi yanni tayar kele aahe.
-  Krupaya copy karu naka, credit dya.
-
--->
-<meta name="author" content="Sushant Joshi">
-<meta name="copyright" content="Sushant Joshi 2026">
+<!-- Created by Sushant Joshi | © 2026 All Rights Reserved | Digital & Standard -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 *{box-sizing:border-box;font-family:'Noto Sans Devanagari',Arial,sans-serif}
 body{margin:0;background:#f3ede3;padding:12px}
 h1{text-align:center;color:#7a1f2b;margin:6px 0 2px;font-size:22px}
 p.sub{text-align:center;margin:0 0 6px;color:#666;font-size:13px}
-.badge{display:flex;justify-content:center;gap:8px;margin-bottom:10px}
+.badge{display:flex;justify-content:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .badge span{background:#7a1f2b;color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}
 .badge span:nth-child(2){background:#c9a227;color:#222}
-.credit-top{text-align:center;font-size:12px;color:#888;margin-bottom:10px}
-.credit-top b{color:#7a1f2b}
 .wrap{max-width:1050px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:800px){.wrap{grid-template-columns:1fr}}
 .card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
@@ -33,12 +22,12 @@ h3.sec{margin:16px 0 4px;color:#7a1f2b;border-left:4px solid #c9a227;padding-lef
 label{font-size:12.5px;font-weight:700;display:block;margin-top:9px;color:#333}
 input,select,textarea{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;margin-top:3px;font-size:14px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button{padding:12px 16px;border:0;border-radius:10px;font-weight:800;cursor:pointer}
-.btn-main{background:#7a1f2b;color:#fff;width:100%;margin-top:12px}
+button{padding:13px 16px;border:0;border-radius:10px;font-weight:800;cursor:pointer;font-size:15px}
+.btn-pdf{background:#1a73e8;color:#fff;width:100%;margin-top:12px}
+.btn-img{background:#0f9d58;color:#fff;width:100%;margin-top:8px}
+.btn-wa{background:#25D366;color:#fff;width:100%;margin-top:8px}
 .btn2{background:#f1c453;color:#222;width:100%;margin-top:8px}
-/* PREVIEW */
-#preview{background:#fffdf5;border:3px solid #c9a227;border-radius:12px;overflow:hidden;position:relative}
-#preview::after{content:"Sushant Joshi ©";position:absolute;bottom:52px;right:10px;font-size:10px;color:#00000018;font-weight:800;letter-spacing:1px}
+#preview{background:#fffdf5;border:3px solid #c9a227;border-radius:12px;overflow:hidden}
 .p-head{text-align:center;padding:12px 8px 6px;background:#fff8e6}
 .p-head h2{margin:4px 0;color:#7a1f2b;font-size:22px}
 .p-head h3{margin:0;background:#7a1f2b;color:#fff;display:inline-block;padding:6px 18px;border-radius:20px;font-size:16px}
@@ -53,69 +42,63 @@ td:first-child{font-weight:700;color:#7a1f2b;width:42%}
 .p-foot{background:#7a1f2b;color:#fff;text-align:center;padding:10px;font-size:13px;white-space:pre-line}
 .p-credit{background:#111;color:#f1c453;text-align:center;padding:8px 6px;font-size:11px;line-height:1.5}
 .p-credit b{color:#fff}
-@media print{body{background:#fff} .wrap{grid-template-columns:1fr} #formCard{display:none} .card{box-shadow:none} .credit-top,.badge{display:none}}
+.loading{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);color:#fff;display:none;align-items:center;justify-content:center;font-size:18px;font-weight:700;z-index:99}
 </style>
 </head>
 <body>
+<div class="loading" id="loading">⏳ Download Hotoy... Thamba...</div>
 <h1>💍 Parichay Patrak Maker</h1>
-<p class="sub">॥ श्री गणेशाय नमः ॥ | Mahiti bhara - Preview bagha - Print kara</p>
-<div class="badge"><span>✦ DIGITAL FORMAT</span><span>★ STANDARD FORMAT</span><span style="background:#111">Made by Sushant Joshi</span></div>
-<p class="credit-top">He Maker <b>Sushant Joshi</b> yanni tayar kele aahe | © 2026 All Rights Reserved</p>
+<p class="sub">॥ श्री गणेशाय नमः ॥ | Digital & Standard Format</p>
+<div class="badge"><span>✦ DIGITAL</span><span>★ STANDARD</span><span style="background:#111">Made by Sushant Joshi © 2026</span></div>
 
 <div class="wrap">
 <div class="card" id="formCard">
-<label>Theme</label>
-<select id="theme"><option>Maroon + Gold (Digital & Standard)</option><option>Simple</option><option>Digital Blue</option></select>
 <label>Photo Upload Kara</label><input type="file" accept="image/*" onchange="loadPhoto(event)">
-<label>Vadhu / Var Nivda</label><select id="inType" onchange="render()"><option>वधू साठी</option><option>वर साठी</option></select>
-
+<label>Vadhu / Var</label><select id="inType" onchange="render()"><option>वधू साठी</option><option>वर साठी</option></select>
 <h3 class="sec">१. वैयक्तिक माहिती</h3>
 <label>संपूर्ण नाव</label><input id="f_name" value="मंजुषा बालासाहेब जोशी" oninput="render()">
 <div class="row"><div><label>जन्मतारीख</label><input id="f_dob" value="26 सप्टेंबर 1997, शुक्रवार" oninput="render()"></div><div><label>जन्मवेळ</label><input id="f_time" value="03:05 AM" oninput="render()"></div></div>
 <div class="row"><div><label>जन्मठिकाण</label><input id="f_place" value="हरंगुळ, ता. गंगाखेड, जि. परभणी" oninput="render()"></div><div><label>जन्मनाव</label><input id="f_janma" value="मंजुषा" oninput="render()"></div></div>
 <div class="row"><div><label>उंची</label><input id="f_height" value="5 फूट 4 इंच" oninput="render()"></div><div><label>वर्ण</label><input id="f_varn" value="गोरा" oninput="render()"></div></div>
-<div class="row"><div><label>रक्तगट</label><input id="f_blood" value="O+" oninput="render()"></div><div><label>धर्म / जात / पोटजात</label><input id="f_dharma" value="हिंदू / ब्राह्मण" oninput="render()"></div></div>
+<div class="row"><div><label>रक्तगट</label><input id="f_blood" value="O+" oninput="render()"></div><div><label>धर्म / जात</label><input id="f_dharma" value="हिंदू / ब्राह्मण" oninput="render()"></div></div>
 <div class="row"><div><label>रास</label><input id="f_rashi" value="कर्क" oninput="render()"></div><div><label>नक्षत्र</label><input id="f_nakshatra" value="पुष्य" oninput="render()"></div></div>
 <div class="row"><div><label>नाडी</label><input id="f_nadi" value="मध्य" oninput="render()"></div><div><label>गण</label><input id="f_gan" value="देव" oninput="render()"></div></div>
 <div class="row"><div><label>गोत्र</label><input id="f_gotra" value="अंगीरस" oninput="render()"></div><div><label>तिथी</label><input id="f_tithi" value="दशमी, कृष्णपक्ष" oninput="render()"></div></div>
 <div class="row"><div><label>देवक</label><input id="f_devak" value="कळस" oninput="render()"></div><div><label>कुलदैवत</label><input id="f_kuldev" value="खंडोबा" oninput="render()"></div></div>
-
-<h3 class="sec">२. शिक्षण व नोकरी / व्यवसाय</h3>
+<h3 class="sec">२. शिक्षण व नोकरी</h3>
 <label>शिक्षण</label><input id="f_edu" value="B.COM" oninput="render()">
-<div class="row"><div><label>नोकरी / व्यवसाय</label><input id="f_job" value="-" oninput="render()"></div><div><label>पद / हुद्दा</label><input id="f_post" value="-" oninput="render()"></div></div>
-<label>कंपनीचे नाव व ठिकाण</label><input id="f_company" value="-" oninput="render()">
-<label>वार्षिक उत्पन्न</label><input id="f_income" value="-" oninput="render()">
-
+<label>नोकरी / व्यवसाय</label><input id="f_job" value="-" oninput="render()">
+<label>कंपनी / उत्पन्न</label><input id="f_company" value="-" oninput="render()">
 <h3 class="sec">३. कौटुंबिक माहिती</h3>
-<label>वडिलांचे नाव व व्यवसाय</label><input id="f_father" value="श्री. बालासाहेब केशवराव जोशी - भिक्षुकी व शेती" oninput="render()">
-<label>आईचे नाव व व्यवसाय</label><input id="f_mother" value="सौ. सुनिता बालासाहेब जोशी - गृहिणी" oninput="render()">
+<label>वडील</label><input id="f_father" value="श्री. बालासाहेब केशवराव जोशी - भिक्षुकी व शेती" oninput="render()">
+<label>आई</label><input id="f_mother" value="सौ. सुनिता बालासाहेब जोशी - गृहिणी" oninput="render()">
 <label>भावंडे</label><textarea id="f_sibling" rows="3" oninput="render()">भाऊ: दतात्रय बालासाहेब जोशी
 बहीण: सौ. दिपाली, सौ. ज्योती, सौ. अंजली</textarea>
 <label>काका / मामा</label><textarea id="f_kaka" rows="2" oninput="render()">काका: श्री. सुभाष केशवराव जोशी
 मामा: श्री. सतीश विष्णुपंत कुलकर्णी (परळी)</textarea>
-<label>नातेसंबंध (आडनावे)</label><input id="f_nate" value="जोशी, कुलकर्णी, मजगे" oninput="render()">
-<label>मूळ गाव</label><input id="f_mulgav" value="हरंगुळ, ता. गंगाखेड, जि. परभणी" oninput="render()">
-
-<h3 class="sec">४. अपेक्षा</h3>
-<label>जोडीदाराबाबत अपेक्षा</label><textarea id="f_apeksha" rows="2" oninput="render()">सुसंस्कृत, सुशिक्षित वर अपेक्षित.</textarea>
-
+<label>नातेसंबंध / मूळ गाव</label><input id="f_mulgav" value="हरंगुळ, ता. गंगाखेड, जि. परभणी - जोशी, कुलकर्णी, मजगे" oninput="render()">
+<h3 class="sec">४. अपेक्षा</h3><textarea id="f_apeksha" rows="2" oninput="render()">सुसंस्कृत, सुशिक्षित वर अपेक्षित.</textarea>
 <h3 class="sec">५. संपर्क</h3>
-<label>संपर्क क्रमांक</label><input id="f_phone" value="7038610846, 8459762193" oninput="render()">
-<label>सध्याचा पत्ता</label><textarea id="f_address" rows="2" oninput="render()">रा. हरंगुळ, ता. गंगाखेड, जि. परभणी</textarea>
+<label>मोबाइल</label><input id="f_phone" value="7038610846, 8459762193" oninput="render()">
+<label>पत्ता</label><textarea id="f_address" rows="2" oninput="render()">रा. हरंगुळ, ता. गंगाखेड, जि. परभणी</textarea>
 
-<button class="btn-main" onclick="window.print()">🖨️ Print / PDF Download</button>
+<!-- DIRECT DOWNLOAD BUTTONS - NO PRINT -->
+<button class="btn-pdf" onclick="downloadPDF()">⬇️ PDF Download Kara (Direct)</button>
+<button class="btn-img" onclick="downloadImage()">🖼️ Photo (PNG) Download Kara</button>
+<button class="btn-wa" onclick="downloadImage()">📱 WhatsApp Sathi Photo Download Kara</button>
 <button class="btn2" onclick="copyText()">📋 Text Copy Kara</button>
-<p style="text-align:center;font-size:11px;color:#888;margin-top:10px">© 2026 Sushant Joshi | Parichay Patrak Maker - Digital & Standard<br>He Maker Sushant Joshi yanni tayar kele aahe</p>
+<p style="text-align:center;font-size:11px;color:#888;margin-top:10px">© 2026 Sushant Joshi | Parichay Patrak Maker - Digital & Standard</p>
 </div>
 
 <div>
 <div class="card"><div id="preview">
-<div class="p-head"><div style="font-size:26px">🙏</div><div>॥ श्री गणेशाय नमः ॥</div><div style="font-size:11px;color:#888;margin:3px 0">DIGITAL • STANDARD FORMAT</div><h2>परिचयपत्र</h2><h3 id="pvName"></h3><div id="pvType" style="font-size:12px;margin-top:4px"></div></div>
+<div class="p-head"><div style="font-size:26px">🙏</div><div>॥ श्री गणेशाय नमः ॥</div><div style="font-size:11px;color:#888">DIGITAL • STANDARD FORMAT</div><h2>परिचयपत्र</h2><h3 id="pvName"></h3><div id="pvType" style="font-size:12px;margin-top:4px"></div></div>
 <div class="p-body"><table id="pvTable"></table><img id="pvPhoto" class="p-photo" src="https://via.placeholder.com/130x165?text=Photo"></div>
 <div class="p-sec"><h4>शिक्षण व नोकरी / व्यवसाय</h4><div id="pvEdu"></div><h4>कौटुंबिक माहिती</h4><div id="pvFamily"></div><h4>अपेक्षा</h4><div id="pvApeksha"></div></div>
 <div class="p-foot"><b>संपर्क</b><br><span id="pvContact"></span></div>
-<div class="p-credit">✦ <b>Parichay Patrak Maker - Digital & Standard</b> ✦<br>Created by <b>Sushant Joshi</b> | © 2026 All Rights Reserved<br>He Maker Sushant Joshi yanni tayar kele aahe</div>
+<div class="p-credit">✦ <b>Parichay Patrak Maker - Digital & Standard</b> ✦<br>Created by <b>Sushant Joshi</b> | © 2026 All Rights Reserved</div>
 </div></div>
+<p style="text-align:center;font-size:12px;color:#777">Download dablyavar lagech file download honar - Print karaychi garaj nahi!</p>
 </div>
 </div>
 
@@ -127,12 +110,40 @@ function render(){
  document.getElementById('pvType').innerText = val('inType');
  let rows=[['जन्मतारीख',val('f_dob')],['जन्मवेळ',val('f_time')],['जन्मठिकाण',val('f_place')],['जन्मनाव',val('f_janma')],['उंची',val('f_height')],['वर्ण',val('f_varn')],['रक्तगट',val('f_blood')],['धर्म / जात',val('f_dharma')],['रास',val('f_rashi')],['नक्षत्र',val('f_nakshatra')],['नाडी',val('f_nadi')],['गण',val('f_gan')],['गोत्र',val('f_gotra')],['तिथी',val('f_tithi')],['देवक',val('f_devak')],['कुलदैवत',val('f_kuldev')]];
  document.getElementById('pvTable').innerHTML = rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
- document.getElementById('pvEdu').innerText = `शिक्षण: ${val('f_edu')}\nनोकरी: ${val('f_job')}\nपद: ${val('f_post')}\nकंपनी: ${val('f_company')}\nउत्पन्न: ${val('f_income')}`;
- document.getElementById('pvFamily').innerText = `वडील: ${val('f_father')}\nआई: ${val('f_mother')}\n${val('f_sibling')}\n${val('f_kaka')}\nनातेसंबंध: ${val('f_nate')}\nमूळ गाव: ${val('f_mulgav')}`;
+ document.getElementById('pvEdu').innerText = `शिक्षण: ${val('f_edu')}\nनोकरी: ${val('f_job')}\nकंपनी: ${val('f_company')}`;
+ document.getElementById('pvFamily').innerText = `वडील: ${val('f_father')}\nआई: ${val('f_mother')}\n${val('f_sibling')}\n${val('f_kaka')}\nमूळ गाव / नातेसंबंध: ${val('f_mulgav')}`;
  document.getElementById('pvApeksha').innerText = val('f_apeksha');
  document.getElementById('pvContact').innerText = `मो: ${val('f_phone')}\n${val('f_address')}`;
 }
 function copyText(){ navigator.clipboard.writeText(document.getElementById('preview').innerText); alert('Copy Zala!'); }
+
+// DIRECT PDF DOWNLOAD - NO PRINT
+async function downloadPDF(){
+ document.getElementById('loading').style.display='flex';
+ let el=document.getElementById('preview');
+ let canvas=await html2canvas(el,{scale:2,useCORS:true});
+ let imgData=canvas.toDataURL('image/png');
+ const { jsPDF } = window.jspdf;
+ let pdf=new jsPDF('p','mm','a4');
+ let w=210, h=(canvas.height*210)/canvas.width;
+ pdf.addImage(imgData,'PNG',0,0,w,h);
+ pdf.save(val('f_name')+'-Parichay-Patrak.pdf');
+ document.getElementById('loading').style.display='none';
+ alert('PDF Download Zala! ✅');
+}
+
+// DIRECT IMAGE DOWNLOAD - WHATSAPP SATHI BEST
+async function downloadImage(){
+ document.getElementById('loading').style.display='flex';
+ let el=document.getElementById('preview');
+ let canvas=await html2canvas(el,{scale:2,useCORS:true});
+ let a=document.createElement('a');
+ a.download=val('f_name')+'-Parichay-Patrak.png';
+ a.href=canvas.toDataURL('image/png');
+ a.click();
+ document.getElementById('loading').style.display='none';
+ alert('Photo Download Zala! Aata WhatsApp var share kara ✅');
+}
 render();
 </script>
 </body>
