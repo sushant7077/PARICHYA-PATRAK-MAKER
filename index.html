@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Biodata Maker - Marathi</title>
+<style>
+*{box-sizing:border-box;font-family:'Noto Sans Devanagari',Arial,sans-serif}
+body{margin:0;background:#f3ede3;padding:12px}
+h1{text-align:center;color:#7a1f2b;margin:6px 0 2px}
+p.sub{text-align:center;margin:0 0 12px;color:#666}
+.wrap{max-width:1000px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:750px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+label{font-size:13px;font-weight:700;display:block;margin-top:10px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-top:4px;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{padding:12px 16px;border:0;border-radius:10px;font-weight:800;cursor:pointer}
+.btn-main{background:#7a1f2b;color:#fff;width:100%;margin-top:12px}
+.btn2{background:#f1c453;color:#222;width:100%;margin-top:8px}
+/* PREVIEW */
+#preview{background:#fffdf5;border:3px solid #c9a227;border-radius:12px;overflow:hidden}
+.p-head{text-align:center;padding:12px 8px 6px;background:#fff8e6}
+.p-head .gan{font-size:28px}
+.p-head h2{margin:4px 0;color:#7a1f2b}
+.p-head h3{margin:0;background:#7a1f2b;color:#fff;display:inline-block;padding:6px 18px;border-radius:20px;font-size:16px}
+.p-body{display:grid;grid-template-columns:1fr 130px;gap:10px;padding:12px}
+.p-photo{width:130px;height:165px;object-fit:cover;border:3px solid #c9a227;border-radius:8px;background:#eee}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:6px 5px;border-bottom:1px dashed #e6d9b8}
+td:first-child{font-weight:700;color:#7a1f2b;width:42%}
+.p-sec{padding:0 12px 12px}
+.p-sec h4{background:#7a1f2b;color:#fff;padding:7px 10px;border-radius:6px;margin:10px 0 6px;font-size:14px}
+.p-foot{background:#7a1f2b;color:#fff;text-align:center;padding:10px;font-size:13px}
+.theme-simple #preview{border-color:#ddd}
+.theme-simple .p-head h3,.theme-simple .p-sec h4,.theme-simple .p-foot{background:#222}
+.theme-digital #preview{background:#fff;border:2px solid #eee}
+.theme-digital .p-head h3,.theme-digital .p-sec h4,.theme-digital .p-foot{background:#1a73e8}
+</style>
+</head>
+<body>
+<h1>💍 Digital Biodata Maker</h1>
+<p class="sub">Mahiti bhara - Preview bagha - Download kara</p>
+
+<div class="wrap">
+<div class="card">
+<label>Theme Nivda</label>
+<select id="theme" onchange="setTheme()">
+<option value="">Maroon + Gold (Standard)</option>
+<option value="theme-simple">Simple / Sadha</option>
+<option value="theme-digital">Digital / Blue</option>
+</select>
+
+<label>Photo Upload Kara</label>
+<input type="file" accept="image/*" onchange="loadPhoto(event)">
+
+<div class="row">
+<div><label>Muliche / Mulache Nav</label><input id="inName" value="मंजुषा बालासाहेब जोशी" oninput="render()"></div>
+<div><label>Janma Dinank</label><input id="inDob" value="26 सप्टेंबर 1997, शुक्रवार" oninput="render()"></div>
+</div>
+<div class="row">
+<div><label>Janma Vel</label><input id="inTime" value="03:05 AM" oninput="render()"></div>
+<div><label>Janma Thikan</label><input id="inPlace" value="हरंगुळ, ता. गंगाखेड, जि. परभणी" oninput="render()"></div>
+</div>
+<div class="row">
+<div><label>Raas</label><input id="inRashi" value="कर्क" oninput="render()"></div>
+<div><label>Gotra</label><input id="inGotra" value="अंगीरस" oninput="render()"></div>
+</div>
+<div class="row">
+<div><label>Gan</label><input id="inGan" value="देव" oninput="render()"></div>
+<div><label>Shikshan</label><input id="inEdu" value="B.COM" oninput="render()"></div>
+</div>
+<div class="row">
+<div><label>Unchi</label><input id="inHeight" value="5 फूट 4 इंच" oninput="render()"></div>
+<div><label>Tithi</label><input id="inTithi" value="दशमी, कृष्णपक्ष" oninput="render()"></div>
+</div>
+<label>Vadilanchi Mahiti</label>
+<textarea id="inFather" rows="2" oninput="render()">वडील: श्री. बालासाहेब केशवराव जोशी - भिक्षुकी व शेती&#10;आई: सौ. सुनिता बालासाहेब जोशी</textarea>
+<label>Kutumbachi Mahiti</label>
+<textarea id="inFamily" rows="3" oninput="render()">काका: श्री. सुभाष केशवराव जोशी&#10;भाऊ: दतात्रय बालासाहेब जोशी&#10;बहीण: सौ. दिपाली, सौ. ज्योती, सौ. अंजली&#10;मामा: श्री. सतीश विष्णुपंत कुलकर्णी (परळी)</textarea>
+<label>Sampark</label>
+<textarea id="inContact" rows="2" oninput="render()">रा. हरंगुळ, ता. गंगाखेड, जि. परभणी&#10;मो. 7038610846, 8459762193</textarea>
+
+<button class="btn-main" onclick="window.print()">🖨️ Print / PDF Download Kara</button>
+<button class="btn2" onclick="copyText()">📋 Text Copy Kara</button>
+</div>
+
+<div>
+<div class="card" id="previewWrap">
+<div id="preview">
+<div class="p-head"><div class="gan">🙏</div><div>!! श्री गजानन प्रसन्न !!</div><h2>परिचयपत्र</h2><h3 id="pvName">मंजुषा बालासाहेब जोशी</h3></div>
+<div class="p-body">
+<table id="pvTable"></table>
+<img id="pvPhoto" class="p-photo" src="https://via.placeholder.com/130x165?text=Photo">
+</div>
+<div class="p-sec"><h4>1. वैयक्तिक माहिती</h4><div id="pvPersonal"></div><h4>2. कौटुंबिक माहिती</h4><div id="pvFamily"></div></div>
+<div class="p-foot"><b>संपर्क</b><br><span id="pvContact"></span></div>
+</div>
+</div>
+<p style="text-align:center;font-size:12px;color:#777">Preview - Khali Print dabun PDF madhe save kara</p>
+</div>
+</div>
+
+<script>
+let photoUrl = document.getElementById('pvPhoto').src;
+function loadPhoto(e){ photoUrl = URL.createObjectURL(e.target.files[0]); document.getElementById('pvPhoto').src = photoUrl; }
+function setTheme(){ document.getElementById('previewWrap').className = 'card ' + document.getElementById('theme').value; }
+function render(){
+ document.getElementById('pvName').innerText = document.getElementById('inName').value;
+ let rows = [
+  ['जन्म दिनांक', document.getElementById('inDob').value],
+  ['जन्म वेळ', document.getElementById('inTime').value],
+  ['जन्म ठिकाण', document.getElementById('inPlace').value],
+  ['रास', document.getElementById('inRashi').value],
+  ['गोत्र', document.getElementById('inGotra').value],
+  ['गण', document.getElementById('inGan').value],
+  ['शिक्षण', document.getElementById('inEdu').value],
+  ['उंची', document.getElementById('inHeight').value],
+  ['तिथी', document.getElementById('inTithi').value],
+ ];
+ document.getElementById('pvTable').innerHTML = rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+ document.getElementById('pvPersonal').innerHTML = document.getElementById('inFather').value.replace(/\n/g,'<br>');
+ document.getElementById('pvFamily').innerHTML = document.getElementById('inFamily').value.replace(/\n/g,'<br>');
+ document.getElementById('pvContact').innerHTML = document.getElementById('inContact').value.replace(/\n/g,'<br>');
+}
+function copyText(){ navigator.clipboard.writeText(document.getElementById('preview').innerText); alert('Copy zala!'); }
+render();
+</script>
+</body>
+</html>
